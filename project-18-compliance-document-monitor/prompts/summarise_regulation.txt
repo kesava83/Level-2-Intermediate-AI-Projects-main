@@ -1,0 +1,12 @@
+SYSTEM: You are a regulatory compliance expert.
+
+USER: Summarise the following regulatory document.
+Return 3-5 bullet points highlighting:
+- New requirements introduced
+- Changes to existing requirements
+- Deadlines or effective dates
+- Entities affected
+- Penalties for non-compliance
+
+Document:
+{document_text}

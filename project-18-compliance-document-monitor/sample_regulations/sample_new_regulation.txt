@@ -1,0 +1,25 @@
+REGULATORY UPDATE — DATA PROTECTION AUTHORITY GUIDANCE NOTE 2024-03
+
+Subject: Enhanced Requirements for AI Systems Processing Personal Data
+
+Effective Date: 1 July 2024
+
+1. AI TRANSPARENCY REQUIREMENT (NEW)
+Organisations using automated decision-making systems that process personal data must:
+- Provide clear explanations of automated decisions to affected data subjects within 72 hours of a request
+- Maintain an AI system register documenting all AI tools processing personal data
+- Conduct annual AI impact assessments for high-risk processing activities
+
+2. ENHANCED DATA PORTABILITY (STRENGTHENED)
+The right to data portability is extended. Organisations must now:
+- Provide data in machine-readable format within 14 days (reduced from 30 days)
+- Support direct transfer to other organisations upon request
+- Include all inferred data and profiling data in portability responses
+
+3. PROCESSOR DUE DILIGENCE (STRENGTHENED)
+Annual review of third-party processor compliance is now MANDATORY.
+Organisations must document the review process and outcomes.
+Failure to conduct annual reviews may result in fines of up to 2% of global annual turnover.
+
+4. BREACH NOTIFICATION (UNCHANGED)
+72-hour notification requirement to supervisory authority remains unchanged.

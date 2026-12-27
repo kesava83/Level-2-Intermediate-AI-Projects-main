@@ -1,0 +1,78 @@
+{
+  "name": "Weekly Business Report Generator",
+  "nodes": [
+    {
+      "parameters": {"rule":{"interval":[{"field":"cronExpression","expression":"0 8 * * 1"}]}},
+      "name": "Monday 8am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.hubapi.com/crm/v3/objects/deals/search",
+        "method": "POST",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotApi",
+        "sendBody": true,
+        "body": {
+          "filters": [{"propertyName":"closedate","operator":"BETWEEN","value":"={{$now.minus(7,'days').toMillis()}}","highValue":"={{$now.toMillis()}}"},
+                      {"propertyName":"dealstage","operator":"EQ","value":"closedwon"}],
+          "properties": ["dealname","amount","closedate","dealstage"]
+        }
+      },
+      "name": "Get Won Deals",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [400, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "const deals = $('Get Won Deals').first().json.results || [];\nconst totalRevenue = deals.reduce((sum, d) => sum + parseFloat(d.properties.amount || 0), 0);\nconst dealCount = deals.length;\nreturn [{json:{totalRevenue, dealCount, deals: deals.map(d=>({name:d.properties.dealname, amount:d.properties.amount}))}}];"
+      },
+      "name": "Aggregate Metrics",
+      "type": "n8n-nodes-base.code",
+      "position": [600, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            {"role":"system","content":"You are a business analyst writing a concise weekly executive summary."},
+            {"role":"user","content":"Write a 3-paragraph executive commentary for this week's business performance data:\n\nDeals Won: {{$json.dealCount}}\nTotal Revenue: ${{$json.totalRevenue}}\n\nInclude: (1) performance headline, (2) key wins or concerns, (3) recommendation for next week. Keep it under 200 words."}
+          ]
+        }
+      },
+      "name": "Generate Commentary",
+      "type": "n8n-nodes-base.openAi",
+      "position": [800, 300]
+    },
+    {
+      "parameters": {
+        "resource": "block",
+        "operation": "append",
+        "pageId": "={{$env.NOTION_PARENT_PAGE_ID}}",
+        "blockUi": {
+          "blockValues": [
+            {"type":"heading_1","textContent":"Weekly Business Report — {{$now.toFormat('dd MMM yyyy')}}"},
+            {"type":"heading_2","textContent":"Executive Summary"},
+            {"type":"paragraph","textContent":"={{$node['Generate Commentary'].json.message.content}}"},
+            {"type":"heading_2","textContent":"Key Metrics"},
+            {"type":"paragraph","textContent":"Deals Won This Week: {{$node['Aggregate Metrics'].json.dealCount}}"},
+            {"type":"paragraph","textContent":"Revenue Closed: ${{$node['Aggregate Metrics'].json.totalRevenue}}"}
+          ]
+        }
+      },
+      "name": "Create Notion Report",
+      "type": "n8n-nodes-base.notion",
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Monday 8am":         {"main":[[{"node":"Get Won Deals","type":"main","index":0}]]},
+    "Get Won Deals":      {"main":[[{"node":"Aggregate Metrics","type":"main","index":0}]]},
+    "Aggregate Metrics":  {"main":[[{"node":"Generate Commentary","type":"main","index":0}]]},
+    "Generate Commentary":{"main":[[{"node":"Create Notion Report","type":"main","index":0}]]}
+  }
+}

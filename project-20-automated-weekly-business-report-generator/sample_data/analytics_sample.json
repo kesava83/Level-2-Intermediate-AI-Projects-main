@@ -1,0 +1,16 @@
+{
+  "week": "2024-03-11 to 2024-03-17",
+  "sessions": 12450,
+  "new_users": 3820,
+  "bounce_rate": "42%",
+  "top_pages": [
+    {"page": "/pricing", "views": 2340},
+    {"page": "/features", "views": 1890},
+    {"page": "/blog/ai-automation", "views": 1230}
+  ],
+  "conversions": {
+    "trial_signups": 47,
+    "demo_requests": 12,
+    "contact_form": 8
+  }
+}

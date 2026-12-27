@@ -1,0 +1,8 @@
+{
+  "results": [
+    {"id":"1","properties":{"dealname":"Acme Corp — Enterprise","amount":"25000","closedate":"2024-03-11","dealstage":"closedwon"}},
+    {"id":"2","properties":{"dealname":"Beta Ltd — Professional Plan","amount":"1188","closedate":"2024-03-12","dealstage":"closedwon"}},
+    {"id":"3","properties":{"dealname":"Gamma Inc — Starter Annual","amount":"348","closedate":"2024-03-13","dealstage":"closedwon"}}
+  ],
+  "total": 3
+}

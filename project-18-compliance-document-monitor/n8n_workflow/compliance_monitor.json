@@ -1,0 +1,79 @@
+{
+  "name": "Compliance Document Monitor",
+  "nodes": [
+    {
+      "parameters": {"rule": {"interval": [{"field": "hours", "hoursInterval": 24}]}},
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://www.fca.org.uk/news/rss.xml",
+        "options": {}
+      },
+      "name": "Read Regulatory RSS",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            {"role": "system", "content": "You are a regulatory compliance expert."},
+            {"role": "user",   "content": "Summarise this regulatory document in 3-5 bullet points, highlighting any new requirements or changes:
+
+{{$json.content}}"}
+          ]
+        }
+      },
+      "name": "Summarise Regulation",
+      "type": "n8n-nodes-base.openAi",
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            {"role": "system", "content": "You are a compliance gap analyst. Identify gaps between a new regulation and current policy."},
+            {"role": "user",   "content": "New regulation summary:
+{{$node['Summarise Regulation'].json.message.content}}
+
+Return JSON: {gaps:[{requirement:'...', current_policy:'...', action_needed:'...', urgency:'high|medium|low'}]}"}
+          ]
+        }
+      },
+      "name": "Gap Analysis",
+      "type": "n8n-nodes-base.openAi",
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "resource": "block",
+        "operation": "append",
+        "pageId": "={{$env.NOTION_PARENT_PAGE_ID}}",
+        "blockUi": {
+          "blockValues": [
+            {"type": "heading_2", "textContent": "Compliance Gap Analysis — {{$now.toISODate()}}"},
+            {"type": "paragraph", "textContent": "{{$node['Gap Analysis'].json.message.content}}"}
+          ]
+        }
+      },
+      "name": "Create Notion Report",
+      "type": "n8n-nodes-base.notion",
+      "position": [1050, 300]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger":    {"main": [[{"node": "Read Regulatory RSS",  "type": "main", "index": 0}]]},
+    "Read Regulatory RSS": {"main": [[{"node": "Summarise Regulation", "type": "main", "index": 0}]]},
+    "Summarise Regulation":{"main": [[{"node": "Gap Analysis",         "type": "main", "index": 0}]]},
+    "Gap Analysis":        {"main": [[{"node": "Create Notion Report", "type": "main", "index": 0}]]}
+  }
+}

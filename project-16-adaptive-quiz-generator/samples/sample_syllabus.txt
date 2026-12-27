@@ -1,0 +1,42 @@
+MACHINE LEARNING FUNDAMENTALS — COURSE SYLLABUS
+
+MODULE 1: SUPERVISED LEARNING
+Supervised learning involves training a model on labelled data. The model learns to map
+input features to output labels. Key algorithms include Linear Regression (for continuous
+outputs), Logistic Regression (for binary classification), and Decision Trees.
+
+The bias-variance tradeoff is central to supervised learning. High bias (underfitting) means
+the model is too simple. High variance (overfitting) means the model memorises training data.
+Regularisation techniques (L1/Lasso, L2/Ridge) penalise model complexity to reduce overfitting.
+
+MODULE 2: UNSUPERVISED LEARNING
+Unsupervised learning finds structure in unlabelled data. K-Means clustering assigns data
+points to K clusters by minimising within-cluster variance. The algorithm iterates between
+assigning points to the nearest centroid and recomputing centroids until convergence.
+
+Principal Component Analysis (PCA) reduces dimensionality by projecting data onto the
+directions of maximum variance. The first principal component captures the most variance.
+
+MODULE 3: NEURAL NETWORKS AND DEEP LEARNING
+A neural network consists of layers of interconnected nodes (neurons). Each neuron applies
+a weighted sum of inputs followed by a non-linear activation function (ReLU, sigmoid, tanh).
+Backpropagation computes gradients of the loss with respect to weights using the chain rule.
+
+Gradient Descent updates weights in the direction that reduces the loss. Stochastic Gradient
+Descent (SGD) uses one sample at a time. Mini-batch SGD uses a subset. The learning rate
+controls step size — too large causes divergence, too small causes slow convergence.
+
+MODULE 4: EVALUATION METRICS
+Classification metrics: Accuracy = (TP+TN)/(TP+TN+FP+FN). Precision = TP/(TP+FP).
+Recall = TP/(TP+FN). F1 Score = 2*(Precision*Recall)/(Precision+Recall).
+ROC-AUC measures the tradeoff between true positive rate and false positive rate across
+all classification thresholds. A random classifier has AUC=0.5; perfect classifier has AUC=1.
+
+For regression: MAE = mean absolute error. RMSE = root mean squared error (penalises outliers
+more heavily). R-squared measures proportion of variance explained by the model.
+
+MODULE 5: FEATURE ENGINEERING
+Feature engineering transforms raw data into features that improve model performance.
+Normalisation scales features to [0,1]. Standardisation centres features with mean=0, std=1.
+One-hot encoding converts categorical variables to binary columns.
+Feature selection methods: correlation analysis, mutual information, recursive feature elimination.

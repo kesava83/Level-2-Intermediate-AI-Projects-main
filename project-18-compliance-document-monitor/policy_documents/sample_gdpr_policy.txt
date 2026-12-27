@@ -1,0 +1,27 @@
+DATA PROTECTION AND PRIVACY POLICY — ACME CORP
+
+Version: 2.1 | Last Updated: January 2023
+
+1. DATA COLLECTION
+We collect personal data only for specified, explicit, and legitimate purposes.
+Data subjects are informed of the purpose at the time of collection via our privacy notice.
+
+2. DATA RETENTION
+Personal data is retained for no longer than necessary for its original purpose.
+Customer data: retained for 7 years for financial compliance purposes.
+Marketing data: retained for 2 years from last interaction.
+
+3. DATA SUBJECT RIGHTS
+We respond to access requests within 30 days. (Note: GDPR requires 1 calendar month)
+We have a process for handling erasure requests.
+We do not currently have an automated process for data portability requests.
+
+4. DATA SECURITY
+We use industry-standard encryption for data at rest and in transit.
+We have not yet implemented a formal vulnerability assessment schedule.
+Data breach notification: we notify the ICO within 72 hours as required.
+
+5. THIRD-PARTY PROCESSORS
+We maintain a register of all third-party data processors.
+Data Processing Agreements (DPAs) are in place with all major processors.
+Annual review of processor compliance: NOT YET IMPLEMENTED.

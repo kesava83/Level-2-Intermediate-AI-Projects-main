@@ -1,0 +1,18 @@
+SYSTEM: You are a business analyst writing concise executive summaries.
+
+USER: Write a 3-paragraph executive commentary for this week's business performance.
+
+METRICS:
+- Deals won this week: {deal_count}
+- Revenue closed: ${total_revenue}
+- Pipeline value: ${pipeline_value}
+- New leads created: {new_leads}
+- Website sessions: {website_sessions}
+- Completed tasks: {completed_tasks}
+
+Structure:
+1. Performance headline (how was this week overall vs expectations?)
+2. Key wins or concerns (what stood out positively or negatively?)
+3. Recommendation (what should the team focus on next week?)
+
+Keep the total under 200 words. Use clear, direct business language.
